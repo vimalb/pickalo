@@ -282,7 +282,8 @@ const makeJpegRawPhotos = async (
   const splitFilename = (filename: string) => {
     const nameParts = filename.split(".");
     if(nameParts.length >= 2) { 
-      const prefix = nameParts[0];
+      const allowedDiscriminators = ['processed'];
+      const prefix = [nameParts[0], ...nameParts.filter(p => allowedDiscriminators.includes(p))].join('.');
       const extension = nameParts.slice(-1)[0].toLowerCase();
       return {
         prefix,
